@@ -9,6 +9,8 @@ import java.awt.Toolkit;
 import java.io.Serial;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -41,8 +43,13 @@ public final class LambdaFilter extends JFrame {
         /**
          * Commands.
          */
-        IDENTITY("No modifications", Function.identity());
-
+        IDENTITY("No modifications", Function.identity()),
+        TO_LOWER("To lower case", String::toLowerCase),
+        COUNT_CHARS("Count the number of chars", Function.identity()),
+        COUNT_LINES("Count the numbers of lines", Function.identity()),
+        ALPHABETICAL_ORDER("List all the words in alphabetical order", Function.identity()),
+        COUNT_EACH_WORD("Count the chars for each word", Function.identity());
+        
         private final String commandName;
         private final Function<String, String> fun;
 
